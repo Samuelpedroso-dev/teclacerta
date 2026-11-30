@@ -1,0 +1,12 @@
+{
+  "name": "teclacerta",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Tutoriais de piano do YouTube transformados em jogo com pontuação",
+  "author": "Samuel Pedroso <samuelpedroso.dev@gmail.com>",
+  "scripts": {
+    "start": "python3 -m http.server 8000 --directory public",
+    "test": "node --test tests/core.test.mjs"
+  }
+}
