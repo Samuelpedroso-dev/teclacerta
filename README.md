@@ -1,44 +1,45 @@
 # Tecla Certa
 
-Um jogo que roda em cima de tutoriais de piano do YouTube. O vídeo toca, você toca junto e o placar mostra quantas notas acertou, como 50 de 100.
+Uma extensão para Chrome e Edge que transforma tutoriais de piano do YouTube em jogo. O vídeo ocupa a tela, você toca no seu teclado de verdade e o placar no topo mostra quantas notas acertou, como 10 / 12.
 
-Site no ar em [teclacerta.vercel.app](https://teclacerta.vercel.app)
+## Instalar
 
-![Tela do Tecla Certa com o placar, o leitor do vídeo e o piano](docs/tela.png)
+**[Baixar o TeclaCerta.zip](TeclaCerta.zip?raw=true)**
 
-A imagem vem do teste automatizado, que usa um vídeo simulado.
+1. Extraia o zip em um lugar fixo do computador
+2. Abra `chrome://extensions` e ligue o Modo do desenvolvedor
+3. Clique em Carregar sem compactação e escolha a pasta `TeclaCerta`
+4. Abra um tutorial no YouTube, ou recarregue a aba se ela já estava aberta
 
-## O que ele faz
+## Jogar
 
-1. Lê o teclado desenhado no tutorial e descobre sozinho quais teclas acendem
-2. Ouve o que você toca por piano MIDI, microfone ou teclado do computador
-3. Conta acertos, erros, notas sobrando, sequência, multiplicador, estrelas e recorde por vídeo
-4. Muda a velocidade do vídeo e repete um trecho
-5. Lista cada erro com a nota e o momento, e um clique volta o vídeo até lá
+1. Clique no botão Tecla Certa no canto da página, ou no ícone da extensão
+2. Clique em Ligar microfone e toque uma tecla para testar
+3. Clique em Jogar em tela cheia
 
-## Como usar
+O vídeo fica sem som durante a partida para o microfone não ouvir o próprio tutorial. Com fone de ouvido, o som pode ser ligado.
 
-1. Abra o site no Chrome ou Edge do computador
-2. Cole o link de um tutorial no estilo notas caindo, com o teclado visível embaixo
-3. Clique em Ligar leitor e escolha a própria aba na janela do navegador
-4. Escolha como vai tocar e dê play
+## O que aparece na tela
 
-O piano MIDI ligado por cabo USB é a opção mais precisa. Com o microfone, use fone de ouvido ou deixe o vídeo sem som, para o app não ouvir o próprio tutorial.
+1. Notas certas sobre notas pedidas
+2. Cada nota em um visor, dourada quando você acerta e vermelha quando erra
+3. A avaliação de cada toque, a sequência, os pontos e a última nota ouvida
+4. No fim, uma classificação, o recorde do vídeo e a lista de erros, que volta o vídeo até o ponto escolhido
 
 ## Como funciona
 
-A página captura a própria aba, recorta o player e amostra a cor de cada tecla do tutorial cerca de 30 vezes por segundo. A calibração usa o desenho das teclas pretas, em grupos de duas e três, para achar as notas. No microfone, um detector de várias notas procura os harmônicos de cada uma no espectro do som. Tudo roda no navegador e nenhuma imagem ou áudio é enviado a um servidor.
+A extensão lê os quadros do próprio vídeo e observa a cor de cada tecla do teclado desenhado. A calibração usa as teclas pretas, em grupos de duas e três, para descobrir as notas. O som do microfone passa por um detector de várias notas e por uma confirmação das notas que o vídeo está pedindo. Tudo roda no navegador e nenhuma imagem ou áudio é enviado a um servidor.
 
 ## Limites
 
-1. A leitura funciona com tutoriais que colorem as teclas do teclado desenhado
+1. Funciona com tutoriais de notas caindo que colorem as teclas do teclado desenhado embaixo
 2. O microfone erra mais em acordes grandes, pedal sustentado e ambiente barulhento
-3. A captura da aba não funciona em celular
-4. A nota que sai certa mas muito fora do tempo conta como erro
+3. A nota vale em qualquer oitava
+4. Não funciona em celular
 
-## Rodar no seu computador
+## Desenvolvimento
 
-Com Python e Node instalados, `npm start` abre o site em `http://localhost:8000` e `npm test` roda os testes da leitura do teclado, do detector de notas e da pontuação.
+O código da extensão fica na pasta `extension`. `npm test` roda os testes da leitura do teclado, do detector de notas e da pontuação. A pasta `public` guarda a primeira versão, em formato de site.
 
 ## Autor
 

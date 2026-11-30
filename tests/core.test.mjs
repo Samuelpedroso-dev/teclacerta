@@ -1,9 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { calibrate, PressDetector } from '../public/js/vision.js';
-import { detectPitches, OnsetTracker } from '../public/js/pitch.js';
-import { Scorer } from '../public/js/scorer.js';
-import { parseVideoId, noteName, formatTime } from '../public/js/notes.js';
+import { calibrate, PressDetector } from '../extension/lib/vision.js';
+import { detectPitches, OnsetTracker, NoiseGate, NoteProbe } from '../extension/lib/pitch.js';
+import { Scorer } from '../extension/lib/scorer.js';
+import { noteName, formatTime } from '../extension/lib/notes.js';
 import { keyboardImage, pianoSpectrum } from './fixtures.mjs';
 
 const range = (a, b) => Array.from({ length: b - a + 1 }, (_, i) => a + i);
@@ -141,12 +141,81 @@ test('apertar tudo não dá cinco estrelas', () => {
   assert.ok(scorer.stars <= 1);
 });
 
-test('lê links do YouTube e formata textos', () => {
-  for (const link of ['https://www.youtube.com/watch?v=sl9KwTY6Iag', 'youtu.be/sl9KwTY6Iag?si=x', 'https://m.youtube.com/shorts/sl9KwTY6Iag', 'sl9KwTY6Iag']) {
-    assert.equal(parseVideoId(link), 'sl9KwTY6Iag');
-  }
-  assert.equal(parseVideoId('https://example.com/watch?v=sl9KwTY6Iag'), null);
-  assert.equal(parseVideoId(null), null);
+test('nomeia notas e tempos', () => {
   assert.equal(noteName(60), 'Dó 4');
   assert.equal(formatTime(83), '1min23s');
+});
+
+// Reproduz quadros de microfone: silêncio, ataque que cresce e nota sustentada.
+function strike(probe, midis, start = 0) {
+  const silence = pianoSpectrum([]);
+  const sound = pianoSpectrum(midis);
+  for (let i = 0; i < 8; i++) probe.update(silence, start + i * 25, -65);
+  for (let i = 8; i < 20; i++) probe.update(sound, start + i * 25, -65);
+}
+
+test('confirma pelo som as notas de um acorde, uma vez cada', () => {
+  const probe = new NoteProbe(48000, 8192);
+  strike(probe, [48, 64, 67]);
+  for (const midi of [48, 64, 67]) {
+    assert.equal(probe.claim(midi, 0, 1000), 200, `nota ${midi}`);
+    assert.equal(probe.claim(midi, 0, 1000, false), null);
+  }
+});
+
+test('não confirma nota que não foi tocada', () => {
+  const probe = new NoteProbe(48000, 8192);
+  strike(probe, [48]);
+  for (const midi of [50, 53, 55, 57, 62, 66, 67]) assert.equal(probe.claim(midi, 0, 1000), null, `nota ${midi}`);
+});
+
+test('harmônicos de uma nota grave não viram acertos agudos', () => {
+  const probe = new NoteProbe(48000, 8192);
+  strike(probe, [36]);
+  for (const midi of [55, 64, 67]) assert.equal(probe.claim(midi, 0, 1000), null, `nota ${midi}`);
+});
+
+test('um toque já contado pela confirmação não conta de novo', () => {
+  const probe = new NoteProbe(48000, 8192);
+  strike(probe, [60]);
+  assert.equal(probe.claim(60, 0, 1000), 200);
+  assert.equal(probe.consume(60, 225), false);
+});
+
+test('tocar a mesma tecla outra vez conta de novo', () => {
+  const probe = new NoteProbe(48000, 8192);
+  strike(probe, [60]);
+  strike(probe, [60], 800);
+  assert.equal(probe.claim(60, 0, 2000, false), 200);
+  assert.equal(probe.claim(60, 0, 2000, false), 1000);
+  assert.equal(probe.claim(60, 0, 2000, false), null);
+});
+
+test('o espalhamento do ataque não confirma a nota vizinha', () => {
+  const probe = new NoteProbe(48000, 8192);
+  const silence = pianoSpectrum([]);
+  for (let i = 0; i < 8; i++) probe.update(silence, i * 25, -65);
+  probe.update(pianoSpectrum([60]), 200, -65);
+  assert.equal(probe.claim(60, 0, 1000), null);
+  for (let i = 9; i < 20; i++) probe.update(pianoSpectrum([62]), i * 25, -65);
+  assert.equal(probe.claim(60, 0, 1000), null);
+  assert.equal(probe.claim(62, 0, 1000), 225);
+});
+
+test('silêncio não confirma nada', () => {
+  const probe = new NoteProbe(48000, 8192);
+  const gate = new NoiseGate();
+  const silence = pianoSpectrum([]);
+  for (let i = 0; i < 60; i++) probe.update(silence, i * 25, gate.update(silence));
+  for (let midi = 33; midi <= 100; midi++) assert.equal(probe.claim(midi, 0, 5000, false), null);
+});
+
+test('no microfone o mesmo toque não conta duas vezes nem zera a sequência', () => {
+  const scorer = new Scorer({ offset: 0, autoOffset: false, extrasBreakCombo: false });
+  scorer.addExpected(60, 1000, 1);
+  scorer.addPlayed(60, 1050);
+  scorer.addPlayed(60, 1090);
+  scorer.addPlayed(61, 1200);
+  scorer.finish();
+  assert.deepEqual([scorer.hits, scorer.extras, scorer.combo], [1, 1, 1]);
 });

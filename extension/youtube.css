@@ -1,0 +1,18 @@
+@font-face { font-family: 'TC Cinzel'; font-weight: 600; font-display: swap; src: url('chrome-extension://__MSG_@@extension_id__/fonts/cinzel-latin-600-normal.woff2') format('woff2'); }
+@font-face { font-family: 'TC Cinzel'; font-weight: 800; font-display: swap; src: url('chrome-extension://__MSG_@@extension_id__/fonts/cinzel-latin-800-normal.woff2') format('woff2'); }
+@font-face { font-family: 'TC Nunito'; font-weight: 500; font-display: swap; src: url('chrome-extension://__MSG_@@extension_id__/fonts/nunito-sans-latin-500-normal.woff2') format('woff2'); }
+@font-face { font-family: 'TC Nunito'; font-weight: 700; font-display: swap; src: url('chrome-extension://__MSG_@@extension_id__/fonts/nunito-sans-latin-700-normal.woff2') format('woff2'); }
+@font-face { font-family: 'TC Nunito'; font-weight: 800; font-display: swap; src: url('chrome-extension://__MSG_@@extension_id__/fonts/nunito-sans-latin-800-normal.woff2') format('woff2'); }
+
+#tc-launcher { position: fixed; z-index: 2300; right: 22px; bottom: 22px; font: 800 15px 'TC Nunito', system-ui, sans-serif; color: #2a1d05; background: linear-gradient(#f6e4b0, #d3ad60); border: 1px solid #fff3cf; border-radius: 99px; padding: 12px 22px; cursor: pointer; box-shadow: 0 6px 22px #0009; }
+#tc-launcher::before { content: '◆ '; }
+#tc-launcher[hidden] { display: none; }
+
+/* Durante o jogo o topo do vídeo é só do placar. */
+#movie_player.tc-on .ytp-chrome-top,
+#movie_player.tc-on .ytp-gradient-top,
+#movie_player.tc-on .ytp-ce-element,
+#movie_player.tc-on .ytp-pause-overlay,
+#movie_player.tc-on .ytp-pause-overlay-container,
+#movie_player.tc-on .ytp-paid-content-overlay,
+#movie_player.tc-on .iv-branding { display: none !important; }

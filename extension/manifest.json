@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Tecla Certa",
+  "version": "2.0.0",
+  "description": "Toque no seu teclado junto com um tutorial do YouTube e veja na hora quantas notas acertou.",
+  "minimum_chrome_version": "111",
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "action": {
+    "default_title": "Tecla Certa",
+    "default_icon": { "16": "icons/16.png", "48": "icons/48.png" }
+  },
+  "background": { "service_worker": "background.js" },
+  "permissions": ["storage"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.youtube.com/*"],
+      "js": ["content.js"],
+      "css": ["youtube.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    { "resources": ["lib/*", "fonts/*"], "matches": ["https://www.youtube.com/*"] }
+  ]
+}
