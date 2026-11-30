@@ -2,6 +2,8 @@
 
 Um jogo que roda em cima de tutoriais de piano do YouTube. O vídeo toca, você toca junto e o placar mostra quantas notas acertou, como 50 de 100.
 
+Site no ar em [teclacerta.vercel.app](https://teclacerta.vercel.app)
+
 ![Tela do Tecla Certa com o placar, o leitor do vídeo e o piano](docs/tela.png)
 
 A imagem vem do teste automatizado, que usa um vídeo simulado.
