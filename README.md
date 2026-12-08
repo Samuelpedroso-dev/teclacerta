@@ -1,46 +1,65 @@
+<div align="center">
+
 # Tecla Certa
 
-Uma extensão para Chrome e Edge que transforma tutoriais de piano do YouTube em jogo. O vídeo ocupa a tela, você toca no seu teclado de verdade e o placar no topo mostra quantas notas acertou, como 10 / 12.
+**A browser extension that turns YouTube piano tutorials into a scored game.**
 
-## Instalar
+[![Website](https://img.shields.io/badge/Website-open-D4AF37?style=for-the-badge&labelColor=0a0a0a)](https://teclacerta.vercel.app)
+[![Download](https://img.shields.io/badge/Download-TeclaCerta.zip-D4AF37?style=for-the-badge&labelColor=0a0a0a)](TeclaCerta.zip?raw=true)
+![Chrome and Edge](https://img.shields.io/badge/Chrome%20and%20Edge-extension-c9d1d9?style=for-the-badge&labelColor=0a0a0a)
+![License](https://img.shields.io/badge/license-MIT-c9d1d9?style=for-the-badge&labelColor=0a0a0a)
 
-**[Baixar o TeclaCerta.zip](TeclaCerta.zip?raw=true)**
+</div>
 
-1. Extraia o zip em um lugar fixo do computador
-2. Abra `chrome://extensions` e ligue o Modo do desenvolvedor
-3. Clique em Carregar sem compactação e escolha a pasta `TeclaCerta`
-4. Abra um tutorial no YouTube, ou recarregue a aba se ela já estava aberta
+## Overview
 
-## Jogar
+The tutorial video fills the screen, you play your real keyboard, and a scoreboard at the top shows how many notes you hit, like 10 / 12. The interface is in Portuguese.
 
-1. Clique no botão Tecla Certa no canto da página, ou no ícone da extensão
-2. Clique em Ligar microfone e toque uma tecla para testar
-3. Clique em Jogar em tela cheia
+## Install
 
-O vídeo fica sem som durante a partida para o microfone não ouvir o próprio tutorial. Com fone de ouvido, o som pode ser ligado.
+1. [Download TeclaCerta.zip](TeclaCerta.zip?raw=true) and extract it to a permanent folder
+2. Open `chrome://extensions` and turn on Developer mode
+3. Click Load unpacked and choose the `TeclaCerta` folder
+4. Open a tutorial on YouTube, or reload the tab if it was already open
 
-## O que aparece na tela
+## Play
 
-1. Notas certas sobre notas pedidas
-2. Cada nota em um visor, dourada quando você acerta e vermelha quando erra
-3. A avaliação de cada toque, a sequência, os pontos e a última nota ouvida
-4. No fim, uma classificação, o recorde do vídeo e a lista de erros, que volta o vídeo até o ponto escolhido
+1. Click the Tecla Certa button in the corner of the page, or the extension icon
+2. Click the microphone button and play a key to test it
+3. Click the fullscreen play button
 
-## Como funciona
+The video is muted during a round so the microphone does not hear the tutorial itself. With headphones the sound can stay on.
 
-A extensão lê os quadros do próprio vídeo e observa a cor de cada tecla do teclado desenhado. A calibração usa as teclas pretas, em grupos de duas e três, para descobrir as notas. O som do microfone passa por um detector de várias notas e por uma confirmação das notas que o vídeo está pedindo. Tudo roda no navegador e nenhuma imagem ou áudio é enviado a um servidor.
+## What you see on screen
 
-## Limites
+1. Notes hit over notes requested
+2. Each note on a display, gold when you hit it and red when you miss
+3. The rating of every touch, your streak, your points and the last note heard
+4. At the end, a rank, the video record and a list of mistakes that rewinds the video to the point you choose
 
-1. Funciona com tutoriais de notas caindo que colorem as teclas do teclado desenhado embaixo
-2. O microfone erra mais em acordes grandes, pedal sustentado e ambiente barulhento
-3. A nota vale em qualquer oitava
-4. Não funciona em celular
+## How it works
 
-## Desenvolvimento
+The extension reads frames from the video itself and watches the color of each key on the drawn keyboard. Calibration uses the black keys, in groups of two and three, to work out which note is which. Microphone audio goes through a multi note pitch detector and then through a check against the notes the video is asking for. Everything runs in the browser, and no image or audio is ever sent to a server.
 
-O código da extensão fica na pasta `extension`. `npm test` roda os testes da leitura do teclado, do detector de notas e da pontuação. A pasta `public` guarda a primeira versão, em formato de site.
+## Limits
 
-## Autor
+1. It works with falling note tutorials that color the keys of the keyboard drawn at the bottom
+2. The microphone makes more mistakes with large chords, held pedal and noisy rooms
+3. A note counts in any octave
+4. It does not work on phones
 
-Samuel Pedroso
+## Development
+
+The extension code lives in the `extension` folder. Run `npm test` for the tests of keyboard reading, note detection and scoring. The `public` folder keeps the first version, built as a website.
+
+Fonts in `extension/fonts` keep their own licenses, included next to the files.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
+<div align="center">
+
+Built by [Samuel Pedroso](https://github.com/Samuelpedroso-dev) · [LinkedIn](https://linkedin.com/in/samuelpedroso)
+
+</div>
